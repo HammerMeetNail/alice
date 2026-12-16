@@ -1,13 +1,13 @@
 services:
   db:
-    image: docker.io/library/postgres:16-alpine
+    image: docker.io/library/postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
     container_name: alice-db
     environment:
       POSTGRES_DB: alice
       POSTGRES_USER: alice
       POSTGRES_PASSWORD: alice
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - alice-postgres:/var/lib/postgresql/data
     healthcheck:
@@ -17,11 +17,11 @@ services:
       retries: 5
 
   mailpit:
-    image: axllent/mailpit:latest
+    image: axllent/mailpit:latest@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     container_name: alice-mailpit
     ports:
-      - "1025:1025"
-      - "8025:8025"
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
   server:
     build:
@@ -42,7 +42,7 @@ services:
       ALICE_SMTP_TLS: "false"
       ALICE_SMTP_FROM: "alice@localhost"
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
       interval: 10s
